@@ -1,5 +1,6 @@
-import React from "react";
 import Footer from "@/components/template/Footer";
+import { Button } from "@/components/ui/button";
+import React from "react";
 import { useTranslation } from "react-i18next";
 
 export default function SecondPage() {
@@ -10,6 +11,14 @@ export default function SecondPage() {
       <div className="flex flex-1 flex-col items-center justify-center gap-2">
         <h1 className="text-4xl font-bold">{t("titleSecondPage")}</h1>
       </div>
+      <Button
+        onClick={async () => {
+          const b = await window.electronWindow.dialogOpen();
+          console.log(b);
+        }}
+      >
+        dialog
+      </Button>
       <Footer />
     </div>
   );
